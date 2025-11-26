@@ -1,0 +1,30 @@
+{
+  "name": "Laravel Legacy PHP7 DevContainer",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "settings": {
+    "terminal.integrated.defaultProfile.linux": "bash",
+    "terminal.integrated.profiles.linux": {
+      "bash": {
+        "path": "/bin/bash"
+      }
+    }
+  },
+  "remoteUser": "root",
+  "postCreateCommand": "composer --version",
+  "forwardPorts": [80],
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/var/www/html,type=bind"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "mehedidracula.php-namespace-resolver",
+        "ryannaddy.laravel-artisan",
+        "onecentlin.laravel-blade"
+      ]
+    }
+  }
+}
